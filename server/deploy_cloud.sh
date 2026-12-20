@@ -65,12 +65,12 @@ kubectl rollout restart deployment/dealership
 kubectl rollout status deployment/dealership --timeout=300s
 
 echo "== 4/4 Admin user for the coursework (root / root)"
-# An old pod can still be shutting down, so always use the newest one
-newest_pod() {
-    kubectl get pods -l run=dealership \
-        --sort-by=.metadata.creationTimestamp -o name | tail -n 1
+# An old pod can still be shutting down, so skip any that is "Terminating"
+running_pod() {
+    kubectl get pods -l run=dealership --no-headers |
+        awk '$3 == "Running" { pod = $1 } END { print pod }'
 }
-if ! RESULT=$(kubectl exec "$(newest_pod)" -- \
+if ! RESULT=$(kubectl exec "$(running_pod)" -- \
     env DJANGO_SUPERUSER_PASSWORD=root python manage.py createsuperuser \
     --noinput --username root --email root@example.com 2>&1); then
     if [[ "$RESULT" != *"already taken"* ]]; then
@@ -84,7 +84,7 @@ echo "$RESULT"
 echo "Ready. Launch port 8000 in the IDE. Keep this terminal open."
 echo "Press Ctrl+C to stop."
 while true; do
-    kubectl port-forward "$(newest_pod)" 8000:8000 || true
+    kubectl port-forward "$(running_pod)" 8000:8000 || true
     echo "Connection lost. Reconnecting..."
     sleep 3
 done
