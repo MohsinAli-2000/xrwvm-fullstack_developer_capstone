@@ -1,0 +1,3 @@
+[flake8]
+# Django writes the migration files, so their style is not ours to fix
+exclude = */migrations/*,*/djangoenv/*,*/node_modules/*

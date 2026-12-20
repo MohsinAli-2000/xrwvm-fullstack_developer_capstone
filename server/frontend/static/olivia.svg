@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Illustrated portrait of Olivia Bennett">
+  <rect width="400" height="400" fill="#dff5f6"/>
+  <path d="M105 150 Q100 60 200 60 Q300 60 295 150 L305 270 L95 270 Z" fill="#5b3a29"/>
+  <path d="M60 400 Q65 290 200 285 Q335 290 340 400 Z" fill="#614080"/>
+  <path d="M165 230 L235 230 L240 295 Q200 330 160 295 Z" fill="#f1c7a3"/>
+  <ellipse cx="200" cy="170" rx="72" ry="86" fill="#f1c7a3"/>
+  <path d="M124 165 Q115 70 200 68 Q285 70 276 165 Q262 118 222 112 Q165 108 124 165 Z" fill="#5b3a29"/>
+  <circle cx="173" cy="172" r="7" fill="#222"/><circle cx="227" cy="172" r="7" fill="#222"/>
+  <path d="M160 154 Q173 146 186 154 M214 154 Q227 146 240 154" stroke="#5b3a29" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M172 212 Q200 236 228 212" stroke="#8a3b32" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

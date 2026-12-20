@@ -1,0 +1,8 @@
+djangoenv
+database
+static
+db.sqlite3
+**/.env
+**/__pycache__
+frontend/node_modules
+frontend/build

@@ -1,21 +1,23 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <!-- Link the style sheet here -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us - Dealerships</title>
+  <link rel="stylesheet" href="/static/bootstrap.min.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-<div>
-  <nav class="navbar navbar-expand-lg navbar-light" style="background-color:darkturquoise; height: 1in;">
+<body>
+  <nav class="navbar navbar-expand navbar-light" style="background-color:darkturquoise; height: 1in;">
     <div class="container-fluid">
       <h2 style="padding-right: 5%;">Dealerships</h2>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarText">
+      <div class="navbar-collapse" id="navbarText">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" style="font-size: larger;" aria-current="page" href="/">Home</a>
+            <a class="nav-link" style="font-size: larger;" href="/">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" style="font-size: larger;" href="/about">About Us</a>
+            <a class="nav-link active" aria-current="page" style="font-size: larger;" href="/about">About Us</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" style="font-size: larger;" href="/contact">Contact Us</a>
@@ -24,45 +26,43 @@
       </div>
     </div>
   </nav>
-  
-    <div class="card" style="width: 80%;margin: auto; margin-top:5%;">
-      <div class="banner" name="about-header">
-      <!-- Insert header information here -->
-      </div>
-      <div style="display: flex;flex-direction: row; margin:auto">
+
+  <div class="card" style="width: 80%; margin: auto; margin-top: 5%;">
+    <div class="banner" style="padding: 20px;">
+      <h1>About Us</h1>
+      <p>We are a national car dealership with 50 branches across the United States.
+      Here you can find a branch near you, read what other customers say, and share your own experience.</p>
+      <h2>Meet the Team</h2>
+    </div>
+    <div style="display: flex; flex-direction: row; margin: auto;">
       <div class="card" style="width: 30%;">
-        <img class="card-img-top" src="/static/person.png" alt="Card image">
+        <img class="card-img-top" src="/static/olivia.svg" alt="Portrait of Olivia Bennett">
         <div class="card-body">
-          <p class="title">Person1</p>
-          <p>Person1 Title</p>
-          <p class="card-text">Some text that explains the person1 in about 2 short sentences</p>
-          <p>person1@example.com</p>
+          <p class="title">Olivia Bennett</p>
+          <p><strong>Chief Executive Officer</strong></p>
+          <p class="card-text">Olivia opened our first branch in Topeka and now leads all 50 dealerships. She started the review program so that customers can buy with confidence.</p>
+          <p><a href="mailto:olivia.bennett@example.com">olivia.bennett@example.com</a></p>
         </div>
       </div>
-
       <div class="card" style="width: 30%;">
-        <img class="card-img-top" src="/static/person.png" alt="Card image">
+        <img class="card-img-top" src="/static/marcus.svg" alt="Portrait of Marcus Reed">
         <div class="card-body">
-          <p class="title">Person2</p>
-          <p>Person2 Title</p>
-          <p class="card-text">Some text that explains the person2 in about 2 short sentences</p>
-          <p>person2@example.com</p>
+          <p class="title">Marcus Reed</p>
+          <p><strong>Head of Customer Experience</strong></p>
+          <p class="card-text">Marcus reads customer reviews every day and works with each branch to act on them. He has spent 12 years in automotive customer service.</p>
+          <p><a href="mailto:marcus.reed@example.com">marcus.reed@example.com</a></p>
         </div>
       </div>
-
       <div class="card" style="width: 30%;">
-        <img class="card-img-top" src="/static/person.png" alt="Card image">
+        <img class="card-img-top" src="/static/daniel.svg" alt="Portrait of Daniel Kim">
         <div class="card-body">
-          <p class="title">Person3</p>
-          <p>Person3 Title</p>
-          <p class="card-text">Some text that explains the person3 in about 2 short sentences</p>
-          <p>person3@example.com</p>
+          <p class="title">Daniel Kim</p>
+          <p><strong>Lead Software Engineer</strong></p>
+          <p class="card-text">Daniel and his team built this website and keep it fast and secure. He previously developed online booking tools for car rental companies.</p>
+          <p><a href="mailto:daniel.kim@example.com">daniel.kim@example.com</a></p>
         </div>
       </div>
     </div>
-    </div>
-    </div>
-    
-</div>
-
+  </div>
+</body>
 </html>
