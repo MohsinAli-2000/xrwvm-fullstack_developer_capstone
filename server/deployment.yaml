@@ -21,6 +21,11 @@ spec:
         imagePullPolicy: Always
         ports:
         - containerPort: 8000
+        # Ready only once the server is listening, which is after the migrations
+        readinessProbe:
+          tcpSocket:
+            port: 8000
+          periodSeconds: 3
         env:
         - name: backend_url
           value: "BACKEND_URL"

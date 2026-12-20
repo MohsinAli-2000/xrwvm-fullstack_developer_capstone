@@ -10,7 +10,21 @@ BACKEND_URL="${BACKEND_URL%/}"
 REGISTRY="us.icr.io/${SN_ICR_NAMESPACE:?Run this in the Cloud IDE of the course}"
 
 echo "== 1/4 Dealers and reviews service"
-(cd database && docker build . -t nodeapp && docker-compose up -d)
+(cd database && docker build . -t nodeapp)
+# Use whichever version of Docker Compose exists, or plain Docker if none does
+if docker compose version > /dev/null 2>&1; then
+    (cd database && docker compose up -d)
+elif command -v docker-compose > /dev/null; then
+    (cd database && docker-compose up -d)
+else
+    docker network inspect dealers > /dev/null 2>&1 ||
+        docker network create dealers
+    docker start db_container 2> /dev/null ||
+        docker run -d --name db_container --network dealers \
+            --network-alias mongo_db -v mongo_data:/data/db mongo:latest
+    docker rm -f dealers_api > /dev/null 2>&1 || true
+    docker run -d --name dealers_api --network dealers -p 3030:3030 nodeapp
+fi
 if [ -z "$BACKEND_URL" ]; then
     echo "Now launch port 3030 in the IDE, copy its address and run:"
     echo "./deploy_cloud.sh THE_ADDRESS"
