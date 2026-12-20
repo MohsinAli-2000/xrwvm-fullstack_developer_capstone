@@ -65,9 +65,26 @@ kubectl rollout restart deployment/dealership
 kubectl rollout status deployment/dealership --timeout=300s
 
 echo "== 4/4 Admin user for the coursework (root / root)"
-kubectl exec deployment/dealership -- env DJANGO_SUPERUSER_PASSWORD=root \
-    python manage.py createsuperuser --noinput \
-    --username root --email root@example.com || echo "root already exists"
+# An old pod can still be shutting down, so always use the newest one
+newest_pod() {
+    kubectl get pods -l run=dealership \
+        --sort-by=.metadata.creationTimestamp -o name | tail -n 1
+}
+if ! RESULT=$(kubectl exec "$(newest_pod)" -- \
+    env DJANGO_SUPERUSER_PASSWORD=root python manage.py createsuperuser \
+    --noinput --username root --email root@example.com 2>&1); then
+    if [[ "$RESULT" != *"already taken"* ]]; then
+        echo "The admin user could not be created: $RESULT"
+        kubectl get pods
+        exit 1
+    fi
+fi
+echo "$RESULT"
 
 echo "Ready. Launch port 8000 in the IDE. Keep this terminal open."
-kubectl port-forward deployment/dealership 8000:8000
+echo "Press Ctrl+C to stop."
+while true; do
+    kubectl port-forward "$(newest_pod)" 8000:8000 || true
+    echo "Connection lost. Reconnecting..."
+    sleep 3
+done
